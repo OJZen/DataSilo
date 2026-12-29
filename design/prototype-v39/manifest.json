@@ -1,0 +1,481 @@
+{
+  "title": "DataSilo · 空气监测三端原型",
+  "version": "v39",
+  "canvas": "source/project/canvas.json",
+  "canvas_sha256": "4e33c458a404ec919a07261df455f15470c22039c2cd7efe0ff1d2004542d857",
+  "path_base": "design/prototype-v39/",
+  "image_kind": "Canvas preview JPEGs converted to PNG at their rendered dimensions; use design_px for implementation.",
+  "boards": [
+    {
+      "platform": "web",
+      "title": "01   监测总览 · 切换空间、指标与时间范围",
+      "image": "web/01-Main.png",
+      "image_px": [
+        1280,
+        886
+      ],
+      "design_px": [
+        1360,
+        940
+      ],
+      "source": "source/project/Main.dc.html",
+      "component": "source/project/Main.dc.html",
+      "entry": null,
+      "source_sha256": "6a541ba7eab036ede0443905df2078c69c7e245caca500a2b1bc5dce3482de4d",
+      "image_sha256": "f168bcbfa038d7cf06c6323281cc0f4da6b6f28494ae9cce67695045e35dd312"
+    },
+    {
+      "platform": "web",
+      "title": "02   本机管理 · 设备诊断与 App 授权",
+      "image": "web/02-Hub.png",
+      "image_px": [
+        1280,
+        886
+      ],
+      "design_px": [
+        1360,
+        940
+      ],
+      "source": "source/project/Hub.dc.html",
+      "component": "source/project/Hub.dc.html",
+      "entry": null,
+      "source_sha256": "792e7d11d0f418c615eded5cacb8b8ad897be244097fa52e6dbed5f21791efa7",
+      "image_sha256": "d7a1a4b398dda6b490f38ea1457f03b093a256cdf08b920a4e8a56a3c71a0dec"
+    },
+    {
+      "platform": "android",
+      "title": "01   监测 · 滑动切换空间",
+      "image": "android/01-Monitor.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Monitor.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": null,
+      "source_sha256": "237b520ed94d7a95503a565f834646189229f8f9f7ac4f8f5ecb4560dda0e73b",
+      "image_sha256": "483d46a0f38f92ea304bae71311dce2cd7daf3a1671e494575d38c856c22b329"
+    },
+    {
+      "platform": "android",
+      "title": "02   采集器 · 切换与添加",
+      "image": "android/02-Spaces.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Spaces.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "spaces",
+      "source_sha256": "79cc63b3a3cf743a85585b0820d802c67ca6f0bb289878f9a5111fc6463e2aef",
+      "image_sha256": "77f3cda560b504b54b477ae6b9042db2b4759559ff7fd7c89a3f608f3d066e34"
+    },
+    {
+      "platform": "android",
+      "title": "03   异常 · 排查与恢复",
+      "image": "android/03-Alerts.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Alerts.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "alerts",
+      "source_sha256": "ea42cadb1ec5dcca4ee74b2c3b63ab5ce529c65e160587f4770f64d01607fdd4",
+      "image_sha256": "f1b5a072a1aa92765b119efcd52ef114353670c90e42740efab5eccdbbb68516"
+    },
+    {
+      "platform": "android",
+      "title": "04   添加采集器 · 扫码到首条读数",
+      "image": "android/04-Join.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Join.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "join",
+      "source_sha256": "c62f83a9993a12cc6b48cdf6898c010cb7ab97938704113c38929f4896215c31",
+      "image_sha256": "89d23f1e1e0e77744000e0076afc86cfaedc966904ef00b8eec9d0b12ee701eb"
+    },
+    {
+      "platform": "android",
+      "title": "05   厨房离线 · 空数据与缺样区间",
+      "image": "android/05-Offline.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Offline.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "offline",
+      "source_sha256": "a81658bfc548d2793ae80f661a74e4c004aab99bbf756ac0aad6c618e0cea4ff",
+      "image_sha256": "64ebfe81c4ecb7e20700146981f81eb715092f5b2ce272aa2d46ac919878a2ea"
+    },
+    {
+      "platform": "android",
+      "title": "06   设备详情 · 采集状态与诊断",
+      "image": "android/06-Details.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Details.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "detail",
+      "source_sha256": "2210bff8a21d2a33ce21459884f9fe4c28c0c48f89822dfbedd1046ef736983a",
+      "image_sha256": "936ab680eaec63061e1919ec7ca47be9bc906d39cdd8f09a28d5e4b7c82e3279"
+    },
+    {
+      "platform": "android",
+      "title": "07   首次使用 · 接入网关与连接重试",
+      "image": "android/07-Welcome.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Welcome.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "welcome",
+      "source_sha256": "e9c79d9099994b37a21940446b4048463e3e0698287c5564a0dd449e29efb91a",
+      "image_sha256": "43f07b53571dc85b8186738c72101d68ec6f0bbb149043b2fe894a66442bc3b6"
+    },
+    {
+      "platform": "android",
+      "title": "08   深色模式 · 绑定成功与设备回查",
+      "image": "android/08-Added.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Added.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "added",
+      "source_sha256": "80398442d2443759b907d8cae951dab9923ad085795caa322b68e003475fcecb",
+      "image_sha256": "9078c3c9b6445baee87e2deb897b830d58a937bcf08f47d0645c57f0f0cf82d4"
+    },
+    {
+      "platform": "android",
+      "title": "09   待绑定 · 续办、移除与新增并行",
+      "image": "android/09-Pending.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Pending.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "pending",
+      "source_sha256": "48374e655c05960271b5b44caa14f2355e437d2d11fc41c5f3ab8a01315407d1",
+      "image_sha256": "ba98bb4ca81c3544f5b70be99a3874105a0aa499f670013fce94f36f77f3b6bb"
+    },
+    {
+      "platform": "android",
+      "title": "10   补传进度 · 缺样与重试",
+      "image": "android/10-Backfill.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Backfill.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "sync",
+      "source_sha256": "59845c6308c8fe776092dadb0a34547418d31370854f22bcb23ab5292d8e2a50",
+      "image_sha256": "79c8bd75cc567c7962b5388e9a1f823d53f0e717b047a6d8e28fba5337f91a7f"
+    },
+    {
+      "platform": "android",
+      "title": "11   授权撤销 · 网关离线与恢复",
+      "image": "android/11-Access.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Access.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "access",
+      "source_sha256": "0d7283f2046b3687246266d09ff8dae682cd7dbbb65100aa0c6044e19419ceff",
+      "image_sha256": "9d56eee159d1dcaaf697e62e2628a6ed9d0a06bf13c239a5946664717528d76c"
+    },
+    {
+      "platform": "android",
+      "title": "12   相机权限 · 手动配网",
+      "image": "android/12-Camera.png",
+      "image_px": [
+        390,
+        844
+      ],
+      "design_px": [
+        390,
+        844
+      ],
+      "source": "source/project/Camera.dc.html",
+      "component": "source/project/Monitor.dc.html",
+      "entry": "camera",
+      "source_sha256": "ccc751b170213249e2c3a5d79efd93cd0181c9221f91824a0c5640e41f403060",
+      "image_sha256": "8bc6eec0e0163a2106fe773c4cf7d77898afb60e45a652f30bd05d62ac006e36"
+    },
+    {
+      "platform": "esp",
+      "title": "01   概览 · 采样快照",
+      "image": "esp/01-Ink.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Ink.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": null,
+      "source_sha256": "a87fb63ab117b1386001460b93f7c068b9ed5c7bec5bad8ff86bb8f96e308bd3",
+      "image_sha256": "e850aeb7c0acad52ba413bfc72ad6505677af1295eac4212a6384bacf7a83740"
+    },
+    {
+      "platform": "esp",
+      "title": "02   大字 · 远距查看",
+      "image": "esp/02-Far.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Far.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "far",
+      "source_sha256": "986d398366ed0e028c59a7c19336db3c560f1b8de5c5e837099b662cbf7dd09a",
+      "image_sha256": "0addecc164c0d1a9bbb64d79b84b629a46dac8eba0d3781fe26ad1249df7c052"
+    },
+    {
+      "platform": "esp",
+      "title": "03   趋势 · 12 段 × 5 分钟均值",
+      "image": "esp/03-History.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/History.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "history",
+      "source_sha256": "938140512cbc44ea532545825004335a16df77c7c96e805e375add5baf0ffb25",
+      "image_sha256": "ec10bf609413f33e7520acaf0236bb415fec8164d74e8f989f64cedacd5b363e"
+    },
+    {
+      "platform": "esp",
+      "title": "04   设备 · 右键长按 4 秒后松开",
+      "image": "esp/04-Device.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Device.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "device",
+      "source_sha256": "d0a7199a1a4b7f6cf0e2641fdf5e7a708eb6f452c5d952bc03dd8acc9d71ba42",
+      "image_sha256": "d924db7ddf34cb350092872dffacdb849d2727bad685bdc033b31f43da6324d3"
+    },
+    {
+      "platform": "esp",
+      "title": "05   临时配网 · 手机显示进度",
+      "image": "esp/05-Provision.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Provision.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "setup",
+      "source_sha256": "4793925cc7969d67d851ab28e2d4d0698ac43d3448c2fddc5c0bcb3c5979f90c",
+      "image_sha256": "84c8cf13b314277aacd3b6ef3889c5035c015922edc269950084bab33799bd8e"
+    },
+    {
+      "platform": "esp",
+      "title": "06   采样停更 · 区分检查与读数时刻",
+      "image": "esp/06-Stale.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Stale.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "stale",
+      "source_sha256": "945ef2d33a01ea694f0d343b604e1094855c5150ac508310f1f90ebe79dbd1aa",
+      "image_sha256": "e7c1b3f023ea37b8fb639f2847230f5d6ace41e3d9ae8a7f2d6746e17d6b87f8"
+    },
+    {
+      "platform": "esp",
+      "title": "07   断网 · 本地采样继续",
+      "image": "esp/07-Local.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Local.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "offline",
+      "source_sha256": "ac94d5a247c92fd7f08df08561e588c7bb74d20c39d24e547cf1c1fec0c63efb",
+      "image_sha256": "8759b6a374b6186a1ee8f76b14e0726394f3c167b998417484963514fb5e4ea3"
+    },
+    {
+      "platform": "esp",
+      "title": "08   预热 · 首条读数触发刷新",
+      "image": "esp/08-Warm.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Warm.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "warm",
+      "source_sha256": "66165d1e6bff88dd6fcc1c335cbe9c2594b61dbaa7a46fd6f638e37f619f0f22",
+      "image_sha256": "dea8410662d649f3648418f277b2e5f42963973e0a230ff835afc12230b8db21"
+    },
+    {
+      "platform": "esp",
+      "title": "09   配网过期 · 清码与重开",
+      "image": "esp/09-Expired.png",
+      "image_px": [
+        400,
+        300
+      ],
+      "design_px": [
+        400,
+        300
+      ],
+      "source": "source/project/Expired.dc.html",
+      "component": "source/project/Ink.dc.html",
+      "entry": "expired",
+      "source_sha256": "218693a38078438db760b16450f85a09bb9bb1501fc73f6c2ce6aafef767bca4",
+      "image_sha256": "19041a3cc6539d3c84eb18709f09759507c3b180c9d435a3f80e6df8b62d480e"
+    }
+  ],
+  "assets": {
+    "/_blob/ff766036630a1ce4711b5f7eef662cd9": {
+      "path": "source/assets/mountains-web.jpg",
+      "sha256": "7c874f42129fb48ecf1f2119230093b15c6cdc21cd06a95e49b044184dfc3eee",
+      "demo_only": false
+    },
+    "/_blob/31007aefaf5e8295db35972e6f99493d": {
+      "path": "source/assets/mountains-android.jpg",
+      "sha256": "1b54ac5786f02a9445c1049c592405a681f35b32ad202aa7c3c100c0935d6418",
+      "demo_only": false
+    },
+    "/_blob/d5ad901ada4a2602831d7ca427fcdbad": {
+      "path": "source/assets/living-room.svg",
+      "sha256": "d5311e19aae14ba15edc62235cc98ce7f04b7e044a83769e6644902cc87cc3f9",
+      "demo_only": false
+    },
+    "/_blob/d9833307ae28f6497b0c9f03dff3be01": {
+      "path": "source/assets/study.svg",
+      "sha256": "013bc792f5c7fb5922f9bb473b151df23c3b9bc2c15c3ecaaaf8ee873a935b09",
+      "demo_only": false
+    },
+    "/_blob/e986fb1c3c2b47f560a257976b706339": {
+      "path": "source/assets/bedroom.svg",
+      "sha256": "476a6c8b14749f72eab800c17d857706c145c320bc0aec8d42e724c5506fdc7f",
+      "demo_only": false
+    },
+    "/_blob/17a8f18f79697525f14b1f7b0604e131": {
+      "path": "source/assets/kitchen.svg",
+      "sha256": "7564f775b00a9e5db4442740b41e39f55feabf9cdc1aeeadc6af6e660e64b8dc",
+      "demo_only": false
+    },
+    "/_blob/7d01e822563e6e5ad4b0326413cbf656": {
+      "path": "source/assets/window.svg",
+      "sha256": "fa96fe64760ff5f4d3828e49cd77902a96e6989c65116e329d44ce49f88e7367",
+      "demo_only": false
+    },
+    "/_blob/a6545c16ee3e0ce86659be61747ee899": {
+      "path": "source/assets/gateway.svg",
+      "sha256": "6e10ff395ad49e0370b50b3cf1986de72b736762bd26eb6cfdb5a3fe9ff0ec6d",
+      "demo_only": false
+    },
+    "/_blob/19b6896b9f24d4ff7724e38a49ebe63c": {
+      "path": "source/assets/datasilo-mark.svg",
+      "sha256": "94791143e8f543e78fc1db9f2a1481a6df7e1d338601c721ee020a357deeaf71",
+      "demo_only": false
+    },
+    "/_blob/56f58b59d352e42439df6879226b903b": {
+      "path": "source/assets/demo-provision-qr.svg",
+      "sha256": "3be52a3ae59795558ec1d68f17de9be4dd426ddab0d49cfad579e8d8ee814e89",
+      "demo_only": true
+    },
+    "/_blob/478a7b4eef5f8ee46c302ab8761437fa": {
+      "path": "source/assets/demo-device-qr.svg",
+      "sha256": "3f2c5c8e4ad896194a72d03dacb94a787196417db84f1a9dd7d185c4a1a8b34a",
+      "demo_only": true
+    }
+  }
+}
