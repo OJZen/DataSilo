@@ -1,0 +1,11 @@
+/work/
+**/build/
+**/.gradle/
+**/__pycache__/
+**/local.properties
+/outputs/esp32c3_collector/managed_components/
+/outputs/*.apk
+/outputs/*.bin
+/outputs/*.zip
+/outputs/*.tar.gz
+/outputs/overnight-test.md

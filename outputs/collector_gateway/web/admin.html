@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设备管理 · 采集网关</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body data-page="devices">
+<div class="frame">
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="采集网关首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>采集网关</strong></a>
+  <nav aria-label="主导航">
+    <a href="/" class="nav-link"><span class="nav-icon monitor" aria-hidden="true"></span>监控总览</a>
+    <a href="/admin/" class="nav-link active" aria-current="page"><span class="nav-icon device" aria-hidden="true"></span>设备管理</a>
+    <a href="/admin/access" class="nav-link"><span class="nav-icon key" aria-hidden="true"></span>App 接入</a>
+  </nav>
+  <div class="sidebar-foot"><span class="signal-dot"></span><span id="serverState">正在连接网关</span><span id="serverVersion"></span></div>
+</aside>
+<main class="workspace" id="main">
+  <header class="page-head">
+    <div><h1>设备管理</h1><p id="backupStatus" role="status">正在读取自动备份状态</p></div>
+    <div class="row">
+      <button class="button quiet" type="button" id="downloadBackup">下载备份</button>
+      <button class="button primary" type="button" id="addDevice"><span aria-hidden="true">＋</span> 添加采集器</button>
+    </div>
+  </header>
+  <div class="notice" id="adminError" hidden></div>
+  <section class="card table-card admin-table">
+    <header class="section-head"><div><h2>已添加的采集器</h2><p id="adminCount">正在读取设备</p></div><button class="button quiet" id="adminRefresh" type="button">刷新</button></header>
+    <div class="table-wrap"><table><thead><tr><th>设备</th><th>接入方式</th><th>传感器</th><th>状态</th><th>最后通讯</th><th>操作</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+  </section>
+  <dialog id="diagnosticDialog" class="diagnostic-dialog" aria-labelledby="diagnosticTitle">
+    <div class="dialog-form">
+      <header class="section-head"><div><h2 id="diagnosticTitle">设备日志</h2><p id="diagnosticDevice"></p></div><button class="button quiet" id="closeDiagnostics" type="button">关闭</button></header>
+      <div class="diagnostic-summary">
+        <div><span>网关对时</span><strong id="diagnosticClock">正在读取</strong><small id="diagnosticSyncTime" hidden></small></div>
+        <div><span>ESP 日志</span><strong id="diagnosticLogCount">正在读取</strong><small id="diagnosticReadTime" hidden></small></div>
+      </div>
+      <p id="diagnosticError" class="form-message" role="status" hidden></p>
+      <div class="table-wrap diagnostic-events"><table><thead><tr><th scope="col">时间</th><th scope="col">启动 / 开机秒数</th><th scope="col">事件</th><th scope="col">详情</th></tr></thead><tbody id="diagnosticEvents"></tbody></table></div>
+    </div>
+  </dialog>
+  <dialog id="deviceDialog" aria-labelledby="dialogTitle">
+    <form id="deviceForm" class="dialog-form">
+      <header class="section-head"><div><h2 id="dialogTitle">添加采集器</h2><p id="dialogHelp">选择采集器的接入方式。</p></div><button class="button quiet" id="closeDevice" type="button">关闭</button></header>
+      <div id="addFields">
+        <div class="segments wide" id="transportTabs" aria-label="接入方式">
+          <button type="button" data-transport="lan" aria-pressed="true">Wi-Fi / 局域网</button>
+          <button type="button" data-transport="serial" aria-pressed="false">旧版 USB</button>
+        </div>
+        <div class="field" id="serialField">
+          <label for="serialPort">检测到的采集器</label>
+          <div class="row"><select id="serialPort"></select><button type="button" id="scanSerial" class="button quiet">重新扫描</button></div>
+        </div>
+        <div id="lanFields" hidden>
+          <div class="field"><label for="lanCode">采集器连接码</label><div class="row"><input id="lanCode" type="password" autocomplete="new-password" placeholder="粘贴 App 中的采集器连接码"><button type="button" id="useLanCode" class="button quiet">填入</button></div></div>
+          <div class="field">
+            <label for="lanAddress">局域网地址</label><div class="row"><input id="lanAddress" autocomplete="off" placeholder="192.168.0.112:443"><button type="button" id="scanLAN" class="button quiet">发现设备</button></div>
+            <div id="lanResults" class="nearby" hidden></div>
+          </div>
+          <div class="field"><label for="remoteID">采集器设备 ID</label><input id="remoteID" autocomplete="off"></div>
+          <div class="field"><label for="collectorPin">公钥 SHA-256 指纹</label><input id="collectorPin" class="mono" autocomplete="off"></div>
+          <div class="field"><label for="collectorToken">采集器绑定凭据</label><input id="collectorToken" type="password" autocomplete="new-password"></div>
+        </div>
+      </div>
+      <div class="field"><label for="deviceName">设备名称</label><input id="deviceName" required maxlength="40" placeholder="例如 PMS5003T 采集器"></div>
+      <div class="field"><label for="deviceArea">位置 <span>选填</span></label><input id="deviceArea" maxlength="40" placeholder="例如 客厅"></div>
+      <p id="deviceFormError" class="form-message" role="alert" hidden></p>
+      <footer class="dialog-foot"><button id="cancelDevice" class="button quiet" type="button">取消</button><button id="submitDevice" class="button primary" type="submit">添加采集器</button></footer>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dialog-form">
+      <header class="section-head"><div><h2 id="confirmTitle">删除采集器</h2><p id="confirmHelp"></p></div></header>
+      <footer class="dialog-foot"><button class="button quiet" value="cancel">取消</button><button class="button danger" value="yes">确认删除</button></footer>
+    </form>
+  </dialog>
+</main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

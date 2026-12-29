@@ -1,0 +1,541 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "采集网关只读 API",
+    "version": "1.1",
+    "description": "本机回环可直接读，局域网 App 使用 HTTPS 和配置的 App 只读令牌。采样时间使用 Unix 毫秒。"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "appToken": []
+    }
+  ],
+  "paths": {
+    "/references": {
+      "get": {
+        "summary": "显示用的环境读数参考范围",
+        "description": "upper 的绿色区间为不超过 good_max，黄色区间截止 warning_max。band 的绿色区间为 good_min 至 good_max，黄色区间为 warning_min 至 warning_max 中绿色以外的部分，剩余为红色。reference_hours 表示颗粒物参考值的平均时长。",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "参考范围及来源",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["revision", "note", "metrics", "sources"],
+                  "properties": {
+                    "revision": { "type": "integer" },
+                    "note": { "type": "string" },
+                    "metrics": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "required": ["kind", "unit", "good_max", "warning_max"],
+                        "properties": {
+                          "kind": { "enum": ["upper", "band"] },
+                          "unit": { "type": "string" },
+                          "reference_hours": { "type": "integer" },
+                          "good_min": { "type": "number" },
+                          "good_max": { "type": "number" },
+                          "warning_min": { "type": "number" },
+                          "warning_max": { "type": "number" }
+                        }
+                      }
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["label", "url"],
+                        "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri" } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "summary": "网关状态与访问模式",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/overview": {
+      "get": {
+        "summary": "网关总览和各采集器最新状态",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要有效的 App 只读令牌",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices": {
+      "get": {
+        "summary": "已添加的采集器及各传感器最新样本",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "devices"
+                  ],
+                  "properties": {
+                    "devices": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Device"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要有效的 App 只读令牌",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{id}": {
+      "get": {
+        "summary": "采集器详情",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Device"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要有效的 App 只读令牌",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "设备不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices/{id}/collection": {
+      "get": {
+        "summary": "采样鲜度与近 24 小时的采集记录",
+        "description": "包括 UART 自检、有数据时段的覆盖率、最近的采样缺口和已补传时段。",
+        "parameters": [
+          {"name":"id","in":"path","required":true,"schema":{"type":"string"}},
+          {"name":"sensor","in":"query","schema":{"type":"string"}}
+        ],
+        "responses": {
+          "200": {"description":"成功"},
+          "401": {"description":"需要有效的 App 只读令牌"},
+          "404": {"description":"设备或传感器不存在"}
+        }
+      }
+    },
+    "/devices/{id}/samples": {
+      "get": {
+        "summary": "读取指定指标的历史汇总与最近原始样本",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sensor",
+            "in": "query",
+            "description": "传感器 ID。省略时选择设备第一个传感器。",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "description": "指标 ID",
+            "schema": {
+              "type": "string",
+              "default": "pm25",
+              "examples": [
+                "pm25",
+                "pm10",
+                "pm1",
+                "temperature",
+                "humidity"
+              ]
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "description": "统计窗口",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "15m",
+                "1h",
+                "24h"
+              ],
+              "default": "15m"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "指标或窗口无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "需要有效的 App 只读令牌",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "设备不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "appToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GatewayStatus": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "now_ms": {
+            "type": "integer"
+          },
+          "retention_days": {
+            "type": "integer"
+          },
+          "local_access": {
+            "type": "boolean"
+          },
+          "secure": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Overview": {
+        "type": "object",
+        "required": [
+          "devices",
+          "online",
+          "total",
+          "now_ms"
+        ],
+        "properties": {
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Device"
+            }
+          },
+          "online": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "now_ms": {
+            "type": "integer"
+          },
+          "retention_days": {
+            "type": "integer"
+          }
+        }
+      },
+      "Device": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "transport",
+          "status",
+          "sensors"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "firmware": {
+            "type": "string"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "serial",
+              "lan"
+            ]
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "reported_endpoint": {
+            "type": "string"
+          },
+          "last_seen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rssi_dbm": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "online",
+              "waiting",
+              "offline",
+              "paused"
+            ]
+          },
+          "sensors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            }
+          }
+        }
+      },
+      "Sensor": {
+        "type": "object",
+        "required": [
+          "id",
+          "model",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/Sample"
+          }
+        }
+      },
+      "Sample": {
+        "type": "object",
+        "required": [
+          "at_ms",
+          "sensor_id",
+          "model",
+          "values"
+        ],
+        "properties": {
+          "at_ms": {
+            "type": "integer"
+          },
+          "sensor_id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "pm1、pm25、pm10 使用 µg/m³；temperature 使用 °C；humidity 使用 %RH。"
+          }
+        }
+      },
+      "History": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string"
+          },
+          "sensor_id": {
+            "type": "string"
+          },
+          "metric": {
+            "type": "string"
+          },
+          "from_ms": {
+            "type": "integer"
+          },
+          "to_ms": {
+            "type": "integer"
+          },
+          "bucket_ms": {
+            "type": "integer"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at_ms": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "latest": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sample"
+            }
+          }
+        }
+      }
+    }
+  }
+}

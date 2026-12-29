@@ -1,0 +1,11 @@
+[Unit]
+Description=ESP collector gateway
+
+[Service]
+ExecStart=%h/.local/bin/collector-gateway -listen 127.0.0.1:8791 -app-listen auto:8792 -data %h/.local/share/collector-gateway -backup-dir %h/.local/state/collector-gateway/backups
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

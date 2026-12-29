@@ -1,0 +1,15 @@
+{
+  "revision": 1,
+  "note": "颗粒物即时读数对照 24 小时均值阈值。温湿度色阶提示舒适程度。",
+  "metrics": {
+    "pm25": { "kind": "upper", "unit": "µg/m³", "reference_hours": 24, "good_max": 15, "warning_max": 50 },
+    "pm10": { "kind": "upper", "unit": "µg/m³", "reference_hours": 24, "good_max": 45, "warning_max": 100 },
+    "temperature": { "kind": "band", "unit": "°C", "good_min": 20, "good_max": 26, "warning_min": 16, "warning_max": 28 },
+    "humidity": { "kind": "band", "unit": "%RH", "good_min": 30, "good_max": 50, "warning_min": 20, "warning_max": 60 }
+  },
+  "sources": [
+    { "label": "世界卫生组织颗粒物参考值", "url": "https://www.who.int/teams/environment-climate-change-and-health/air-quality-and-health/health-impacts/types-of-pollutants" },
+    { "label": "GB/T 18883—2022 室内空气质量标准", "url": "https://www.ndcpa.gov.cn/jbkzzx/c100201/1666357812062392320/ZgwODgwF.pdf#page=7" },
+    { "label": "美国 EPA 室内湿度建议", "url": "https://www.epa.gov/indoor-air-quality-iaq/biological-contaminants-and-indoor-air-quality" }
+  ]
+}

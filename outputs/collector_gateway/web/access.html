@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App 接入 · 采集网关</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body data-page="access">
+<div class="frame">
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="采集网关首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>采集网关</strong></a>
+  <nav aria-label="主导航">
+    <a href="/" class="nav-link"><span class="nav-icon monitor" aria-hidden="true"></span>监控总览</a>
+    <a href="/admin/" class="nav-link"><span class="nav-icon device" aria-hidden="true"></span>设备管理</a>
+    <a href="/admin/access" class="nav-link active" aria-current="page"><span class="nav-icon key" aria-hidden="true"></span>App 接入</a>
+  </nav>
+  <div class="sidebar-foot"><span class="signal-dot"></span><span id="serverState">正在连接网关</span><span id="serverVersion"></span></div>
+</aside>
+<main class="workspace" id="main">
+  <header class="page-head">
+    <div><h1>App 接入</h1><p>在同一局域网，用 Android App 扫码接入。</p></div>
+    <a class="button quiet" href="/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI 文档</a>
+  </header>
+  <div class="notice" id="accessError" hidden></div>
+  <div class="access-grid">
+    <section class="card">
+      <header class="section-head"><div><h2>连接手机</h2><p id="appEndpoint">正在检查 App 接入地址</p></div></header>
+      <form id="tokenForm" class="inline-form"><div class="field"><label for="tokenName">连接名称</label><input id="tokenName" required maxlength="40" placeholder="例如 我的手机"></div><button class="button primary" type="submit">创建连接</button></form>
+      <div class="token-result" id="tokenResult" hidden>
+        <div class="app-pairing" id="pairingBox" hidden>
+          <img id="pairingQr" alt="网关连接二维码" hidden>
+          <p>在 App 中选择「扫描网关二维码」。</p>
+          <button class="button quiet" id="copyPairing" type="button">复制连接码</button>
+        </div>
+        <label for="issuedToken">只读令牌</label><div class="row"><input id="issuedToken" readonly class="mono"><button class="button quiet" id="copyToken" type="button">复制</button></div>
+      </div>
+    </section>
+    <section class="card reference">
+      <header class="section-head"><div><h2>接口</h2><p id="apiBase"></p></div></header>
+      <dl><dt>认证</dt><dd><code>Authorization: Bearer &lt;令牌&gt;</code></dd><dt>设备与实时数据</dt><dd><code>GET /api/v1/devices</code></dd><dt>分段历史</dt><dd><code>GET /api/v1/devices/{id}/samples</code></dd></dl>
+      <p>扫码连接包含 HTTPS 证书和只读令牌。连接信息仅在创建时显示。</p>
+    </section>
+  </div>
+  <section class="card table-card admin-table">
+    <header class="section-head"><div><h2>有效令牌</h2><p id="tokenCount">正在读取令牌</p></div></header>
+    <div class="table-wrap"><table><thead><tr><th>名称</th><th>令牌前缀</th><th>权限</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="tokenRows"></tbody></table></div>
+  </section>
+  <dialog id="enrollDialog" aria-labelledby="enrollTitle">
+    <div class="dialog-form">
+      <header class="section-head"><div><h2 id="enrollTitle">授权手机添加</h2><p id="enrollHelp"></p></div><button class="button quiet" id="closeEnrollment" type="button">关闭</button></header>
+      <div class="field"><label for="enrollCode">一次性授权码</label><div class="row"><input id="enrollCode" readonly class="mono" autocomplete="off"><button class="button quiet" id="copyEnrollment" type="button">复制</button></div></div>
+    </div>
+  </dialog>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dialog-form">
+      <header class="section-head"><div><h2 id="confirmTitle">撤销令牌</h2><p id="confirmHelp"></p></div></header>
+      <footer class="dialog-foot"><button class="button quiet" value="cancel">取消</button><button class="button danger" value="yes">确认撤销</button></footer>
+    </form>
+  </dialog>
+</main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
